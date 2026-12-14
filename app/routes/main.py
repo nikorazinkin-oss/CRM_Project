@@ -1,4 +1,3 @@
-
 from flask import Blueprint, render_template
 
 main = Blueprint("main", __name__)
@@ -11,4 +10,7 @@ def index():
 
 @main.route("/health")
 def health():
-    return {"status": "ok", "message": "CRM server is running"}
+    return {
+        "status": "ok",
+        "message": "CRM server is running"
+    }

@@ -1,8 +1,10 @@
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 import os
+from flask_jwt_extended import JWTManager
 
 db = SQLAlchemy()
+jwt = JWTManager()
 
 def create_app():
     app = Flask(__name__)
@@ -13,8 +15,14 @@ def create_app():
 
     db.init_app(app)
 
+    app.config["JWT_SECRET_KEY"] = "change-this-jwt-secret"
+    jwt.init_app(app)
+
     from app.routes.main import main
     app.register_blueprint(main)
+    
+    from app.routes.auth import auth
+    app.register_blueprint(auth, url_prefix="/api/auth")
 
     with app.app_context():
         from app.models.user import User

@@ -4,6 +4,13 @@
 {% block content %}
 <h2>Панель управления задачами</h2>
 
+<button id="aiButton">Совет от ИИ</button>
+
+<div id="aiResult" class="welcome" style="display:none;">
+    <h3>Рекомендация ИИ</h3>
+    <p id="aiText"></p>
+</div>
+
 <div class="board">
     <section class="column" data-status="Todo">
         <h3>Todo</h3>

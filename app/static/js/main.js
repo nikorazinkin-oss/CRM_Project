@@ -158,3 +158,22 @@ if (registerForm) {
         }
     });
 }
+
+const aiButton = document.getElementById("aiButton");
+
+if (aiButton) {
+    aiButton.addEventListener("click", async () => {
+        const response = await fetch("/api/ai/advice", {
+            headers: {
+                "Authorization": `Bearer ${getToken()}`
+            }
+        });
+
+        const data = await response.json();
+
+        document.getElementById("aiText").textContent =
+            data.advice || data.error || "Нет ответа";
+
+        document.getElementById("aiResult").style.display = "block";
+    });
+}

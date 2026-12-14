@@ -30,6 +30,9 @@ def create_app():
     from app.routes.tasks import tasks_api
     app.register_blueprint(tasks_api, url_prefix="/api")
 
+    from app.routes.ai import ai_api
+    app.register_blueprint(ai_api, url_prefix="/api")
+
     with app.app_context():
         from app.models.user import User
         from app.models.project import Project

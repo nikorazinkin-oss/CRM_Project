@@ -3,6 +3,7 @@ from app import db
 from app.models.task import Task
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from app.repositories.task_repository import TaskRepository
+from app.services.notifications import notify_in_background
 
 tasks_api = Blueprint("tasks_api", __name__)
 
@@ -43,5 +44,9 @@ def update_task(task_id):
         return jsonify({"error": "Некорректный статус"}), 400
 
     TaskRepository.update_status(task, status)
+
+    notify_in_background(
+    f"Задача {task.title} получила статус {status}"
+)
 
     return jsonify({"message": "Статус обновлен"})

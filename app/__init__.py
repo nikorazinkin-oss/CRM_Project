@@ -26,6 +26,9 @@ def create_app():
 
     from app.routes.pages import pages
     app.register_blueprint(pages)
+    
+    from app.routes.tasks import tasks_api
+    app.register_blueprint(tasks_api, url_prefix="/api")
 
     with app.app_context():
         from app.models.user import User

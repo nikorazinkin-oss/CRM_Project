@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify
 from app import db
 from app.models.user import User
 from flask_jwt_extended import create_access_token
+from flask import current_app
 
 auth = Blueprint("auth", __name__)
 
@@ -49,6 +50,8 @@ def login():
 
     if not user or not user.check_password(password):
         return jsonify({"error": "Неверные данные"}), 401
+
+    current_app.logger.info("Пользователь успешно вошел в систему")
 
     token = create_access_token(
         identity=str(user.id),

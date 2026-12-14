@@ -2,6 +2,8 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 import os
 from flask_jwt_extended import JWTManager
+import logging
+from logging.handlers import RotatingFileHandler
 
 db = SQLAlchemy()
 jwt = JWTManager()
@@ -15,8 +17,19 @@ def create_app():
 
     db.init_app(app)
 
-    app.config["JWT_SECRET_KEY"] = "change-this-jwt-secret"
+    app.config["JWT_SECRET_KEY"] = "change-this-jwt-secret-key-to-a-very-long-string-for-security"
     jwt.init_app(app)
+
+    handler = RotatingFileHandler(
+      "app.log",
+      maxBytes=1024 * 1024,
+      backupCount=3,
+      encoding="utf-8"
+)
+
+    handler.setLevel(logging.INFO)
+    app.logger.addHandler(handler)
+    app.logger.info("CRM application started")
 
     from app.routes.main import main
     app.register_blueprint(main)

@@ -4,15 +4,45 @@ import os
 from flask_jwt_extended import JWTManager
 import logging
 from logging.handlers import RotatingFileHandler
+import sys
+
+def resource_path(relative_path):
+    if getattr(sys, "frozen", False):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.abspath(
+            os.path.join(os.path.dirname(__file__), "..")
+        )
+
+    return os.path.join(base_path, relative_path)
+
+def get_database_path():
+    if getattr(sys, "frozen", False):
+        base_dir = os.path.dirname(sys.executable)
+    else:
+        base_dir = os.path.abspath(
+            os.path.join(os.path.dirname(__file__), "..")
+        )
+
+    instance_dir = os.path.join(base_dir, "instance")
+    os.makedirs(instance_dir, exist_ok=True)
+
+    return os.path.join(instance_dir, "crm.db")
 
 db = SQLAlchemy()
 jwt = JWTManager()
 
 def create_app():
-    app = Flask(__name__)
+    app = Flask(
+        __name__,
+        template_folder=resource_path("app/templates"),
+        static_folder=resource_path("app/static")
+    )
 
     app.config["SECRET_KEY"] = "change-this-secret-key"
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///crm.db"
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+    "sqlite:///" + get_database_path().replace("\\", "/")
+)
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
     db.init_app(app)

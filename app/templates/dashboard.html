@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Задачи | CRM{% endblock %}
+
+{% block content %}
+<h2>Панель управления задачами</h2>
+
+<div class="board">
+    <section class="column" data-status="Todo">
+        <h3>Todo</h3>
+        <div class="task-list" id="todo"></div>
+    </section>
+
+    <section class="column" data-status="In Progress">
+        <h3>In Progress</h3>
+        <div class="task-list" id="in-progress"></div>
+    </section>
+
+    <section class="column" data-status="Done">
+        <h3>Done</h3>
+        <div class="task-list" id="done"></div>
+    </section>
+</div>
+{% endblock %}

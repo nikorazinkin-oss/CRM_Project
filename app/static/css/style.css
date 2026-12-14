@@ -71,3 +71,77 @@ body {
         padding: 25px;
     }
 }
+a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+.auth-card {
+    max-width: 420px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.06);
+}
+
+.auth-card input {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin: 15px 0;
+    border: 1px solid #d5dbe5;
+    border-radius: 7px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: 0;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.column {
+    background: #e8edf5;
+    padding: 15px;
+    border-radius: 12px;
+    min-height: 350px;
+}
+
+.task-list {
+    min-height: 280px;
+}
+
+.task-card {
+    background: white;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 9px;
+    cursor: grab;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.task-card.dragging {
+    opacity: .5;
+}
+
+@media (max-width: 750px) {
+    .board {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

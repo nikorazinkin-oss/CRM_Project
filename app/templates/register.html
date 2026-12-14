@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Регистрация | CRM{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h2>Регистрация</h2>
+
+    <form id="registerForm">
+        <input id="username" placeholder="Имя пользователя" required>
+        <input id="email" type="email" placeholder="Email" required>
+        <input id="password" type="password" placeholder="Пароль" required>
+        <button type="submit">Создать аккаунт</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+{% endblock %}

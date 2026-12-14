@@ -24,6 +24,9 @@ def create_app():
     from app.routes.auth import auth
     app.register_blueprint(auth, url_prefix="/api/auth")
 
+    from app.routes.pages import pages
+    app.register_blueprint(pages)
+
     with app.app_context():
         from app.models.user import User
         from app.models.project import Project
